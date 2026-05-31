@@ -1,0 +1,13 @@
+<div class="mb-3">
+  <a routerLink="/add-trip" class="btn btn-success">Add Trip</a>
+</div>
+
+<div *ngIf="message" class="alert alert-warning">
+  {{ message }}
+</div>
+
+<div class="row">
+  <div *ngFor="let trip of trips" class="col-3">
+    <app-trip-card [trip]="trip" class="card-deck mt-2"></app-trip-card>
+  </div>
+</div>

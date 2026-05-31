@@ -1,0 +1,8 @@
+<div class="container mt-4">
+  <h1>{{ title }}</h1>
+  <button (click)="logout()">Logout</button>
+  <button *ngIf="authService.isLoggedIn()" (click)="logout()">Logout</button>
+  <button routerLink="/">Trips</button>
+  <button routerLink="/add-trip">Add Trip</button>
+  <router-outlet></router-outlet>
+</div>
