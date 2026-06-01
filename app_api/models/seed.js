@@ -1,13 +1,43 @@
 const Mongoose = require('./db');
-const Trip = require('./travlr');
+const User = require('./user');
+const Event = require('./event');
+const EventRegistration = require('./eventRegistration');
 
 
-var fs = require('fs');
-var trips = JSON.parse(fs.readFileSync('./data/trips.json', 'utf8'));
+const fs = require('fs');
+const events = JSON.parse(fs.readFileSync('./data/events.json', 'utf8'));
 
 const seedDB = async() => {
-    await Trip.deleteMany({});
-    await Trip.insertMany(trips);
+    await EventRegistration.deleteMany({});
+    await Event.deleteMany({});
+    await User.deleteMany({});
+
+    const organizer = new User({
+        email: 'organizer@example.com',
+        displayName: 'Test Organizer',
+        roles: ['organizer']
+    });
+
+    organizer.setPassword('Password123');
+    await organizer.save();
+
+    const player = new User({
+        email: 'player@example.com',
+        displayName: 'Test Player',
+        roles: ['player']
+    });
+
+    player.setPassword('Password123');
+    await player.save();
+
+    const eventsWithOrganizer = events.map((event) => {
+        return {
+            ...event,
+            organizer: organizer._id
+        };
+    });
+
+    await Event.insertMany(eventsWithOrganizer);
 };
 
 seedDB().then(async () => {

@@ -1,0 +1,26 @@
+[
+    {
+        "eventCode": "DCGO-WED-001",
+        "name": "Wednesday Locals",
+        "game": "Digimon Card Game",
+        "format": "Swiss",
+        "startDate": "2026-03-01T00:00:00.000Z",
+        "startTime": "6:30 PM",
+        "location": "Online / DCGO",
+        "playerCap": 32,
+        "status": "published",
+        "description": "Weekly community tournament using Swiss pairings."
+    },
+    {
+        "eventCode": "DCGO-WED-002",
+        "name": "Wednesday Locals Test",
+        "game": "Digimon Card Game",
+        "format": "Swiss",
+        "startDate": "2026-04-01T00:00:00.000Z",
+        "startTime": "6:30 PM",
+        "location": "Online / DCGO",
+        "playerCap": null,
+        "status": "draft",
+        "description": "For Testing non active registration."
+    }
+]

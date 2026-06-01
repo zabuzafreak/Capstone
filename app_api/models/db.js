@@ -1,7 +1,11 @@
 const mongoose = require('mongoose');
-const host = process.env.DB_HOST || '127.0.0.1';
-const dbURI = `mongodb://${host}/travlr`;
 const readLine = require('readline');
+
+require('dotenv').config();
+
+const host = process.env.DB_HOST || '127.0.0.1';
+const dbName = process.env.DB_NAME || 'DCGOWednesdayTCG';
+const dbURI = process.env.MONGODB_URI || `mongodb://${host}/${dbName}`;
 
 const connect = () => {
     setTimeout(() => mongoose.connect(dbURI, {
@@ -19,6 +23,7 @@ mongoose.connection.on('error', err => {
 mongoose.connection.on('disconnected', () => {
     console.log('Mongoose disconnected');
 });
+
 
 if(process.platform === 'win32'){
     const r1 = readLine.createInterface({
@@ -50,6 +55,7 @@ process.on('SIGTERM', () => {
 
 connect();
 
-require('./travlr');
-require('./user')
+require('./user');
+require('./event');
+require('./eventRegistration');
 module.exports = mongoose;

@@ -1,0 +1,27 @@
+<div class="card" style="width: 16rem;">
+  <div class="card-header">{{ event.name }}</div>
+
+  <div class="card-body">
+    <h6 class="card-subtitle mb-2 text-muted">
+      {{ event.game }} - {{ event.format }}
+    </h6>
+
+    <p class="card-subtitle mt-3 mb-3 text-muted">
+      {{ event.startDate | date:'mediumDate' }} at {{ event.startTime }}
+    </p>
+
+    <p class="card-text">
+      {{ event.location }}
+    </p>
+
+    <p class="card-text">
+      Registered: {{ event.registeredPlayerCount || 0 }}
+      <span *ngIf="event.playerCap">/ {{ event.playerCap }}</span>
+    </p>
+
+    <p class="card-text">{{ event.description }}</p>
+
+    <a class="btn btn-primary btn-sm mr-2" [routerLink]="['/edit-event', event.eventCode]">Edit</a>
+    <button class="btn btn-secondary btn-sm" type="button" (click)="register()">Register</button>
+  </div>
+</div>

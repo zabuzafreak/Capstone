@@ -1,0 +1,17 @@
+<div class="mb-3">
+  <a routerLink="/add-event" class="btn btn-success">Add Event</a>
+</div>
+
+<div *ngIf="message" class="alert alert-warning">
+  {{ message }}
+</div>
+
+<div class="row">
+  <div *ngFor="let event of events" class="col-3">
+    <app-event-card
+      [event]="event"
+      (registerRequested)="register($event)"
+      class="card-deck mt-2">
+    </app-event-card>
+  </div>
+</div>

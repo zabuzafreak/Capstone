@@ -1,28 +1,57 @@
 const { expressjwt: jwt } = require('express-jwt');
-const express = require("express");
+const express = require('express');
 const router = express.Router();
+
 const authController = require('../controllers/auth');
+const eventsController = require('../controllers/events');
 
-const tripsController = require('../controllers/trips');
-
-const auth = jwt({
+const requireAuth = jwt({
     secret: process.env.JWT_SECRET,
     algorithms: ['HS256']
 })
 
-console.log(tripsController);
+//Role Checking and Error for Role/Action mismatch
+const requireRole = (...allowedRoles) => {
+    return (req, res, next) => {
+        const userRoles = req.auth && req.auth.roles ? req.auth.roles : [];
+        const hasRole = userRoles.some((role) => allowedRoles.includes(role));
 
-router
-    .route('/trips')
-    .get(tripsController.tripsList)
-    .post(auth, tripsController.tripsAddTrip);
+        if (!hasRole) {
+            return res.status(403).json({
+                message: 'You lack the necessary permissions.'
+            });
+        }
 
-router
-    .route('/trips/:tripCode')
-    .get(tripsController.tripsFindByCode)
-    .put(auth, tripsController.tripsUpdateTrip);
+        next();
+    };
+};
 
+//Only for debugging, will be removed for live
+console.log(eventsController);
+
+//Auth Routing
 router.post('/register', authController.register);
 router.post('/login', authController.login);
+router.get('/me', requireAuth, authController.me);
+
+
+//Events Routing
+router
+    .route('/events')
+    .get(eventsController.eventsList)
+    .post(requireAuth, requireRole('organizer', 'admin'), eventsController.eventsAddEvent);
+
+router
+    .route('/events/:eventCode')
+    .get(eventsController.eventsFindByCode)
+    .put(requireAuth, requireRole('organizer', 'admin'), eventsController.eventsUpdateEvent);
+
+
+//Events Registration Routing
+router.post(
+    '/events/:eventCode/register',
+    requireAuth,
+    eventsController.eventsRegisterPlayer
+);
 
 module.exports = router;
