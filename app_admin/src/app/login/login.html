@@ -1,15 +1,44 @@
-<h2>Login</h2>
+<h2>Account</h2>
 
-<form (ngSubmit)="onSubmit()">
-  <div>
-    <label>Email</label>
-    <input type="email" [(ngModel)]="credentials.email" name="email" required>
-  </div>
+<section class="account-panel">
+  <h3>Login</h3>
+  <p *ngIf="loginMessage">{{ loginMessage }}</p>
 
-  <div>
-    <label>Password</label>
-    <input type="password" [(ngModel)]="credentials.password" name="password" required>
-  </div>
+  <form (ngSubmit)="onSubmit()">
+    <div>
+      <label>Email</label>
+      <input type="email" [(ngModel)]="credentials.email" name="loginEmail" required>
+    </div>
 
-  <button type="submit">Login</button>
-</form>
+    <div>
+      <label>Password</label>
+      <input type="password" [(ngModel)]="credentials.password" name="loginPassword" required>
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+</section>
+
+<section class="account-panel">
+  <h3>Register</h3>
+  <p *ngIf="registerMessage">{{ registerMessage }}</p>
+
+  <form (ngSubmit)="onRegister()">
+    <div>
+      <label>Display Name</label>
+      <input type="text" [(ngModel)]="account.displayName" name="displayName" required>
+    </div>
+
+    <div>
+      <label>Email</label>
+      <input type="email" [(ngModel)]="account.email" name="registerEmail" required>
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input type="password" [(ngModel)]="account.password" name="registerPassword" required>
+    </div>
+
+    <button type="submit">Create Account</button>
+  </form>
+</section>

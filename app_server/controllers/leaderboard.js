@@ -1,4 +1,4 @@
-const tripsEndpoint = "http://localhost:3000/api/trips";
+const leaderboardEndpoint = "http://localhost:3000/api/leaderboard";
 const options = {
     method: "GET",
     headers: {
@@ -6,11 +6,8 @@ const options = {
     },
 };
 
-//var fs = require('fs');
-//var trips = JSON.parse(fs.readFileSync('./data/trips.json','utf8'));
-
-const travel = async function (req, res) {
-    await fetch(tripsEndpoint, options)
+const leaderboard = async (req, res) => {
+    await fetch(leaderboardEndpoint, options)
         .then((res) => res.json())
         .then((json) =>{
             let message = null;
@@ -19,14 +16,14 @@ const travel = async function (req, res) {
                 json = [];
             } else {
                 if (!json.length) {
-                    message = "No trips exist in our database!";
+                    message = "No tournament results have been reported yet.";
                 }
             }
-            res.render("travel", { title: "Travlr Getaways", trips: json, message });
+            res.render("leaderboard", { title: "Leaderboard - DCGO Wednesdays", leaders: json, message });
         })
         .catch((err) => res.status(500).send(err.message));
 };
 
 module.exports = {
-    travel,
+    leaderboard
 };

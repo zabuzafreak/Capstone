@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './app.css'
 })
 export class App {
-  title = 'TCG Event Admin';
+  title = 'DCGO Wednesdays Admin';
 
   constructor(
     public authService: AuthenticationService,

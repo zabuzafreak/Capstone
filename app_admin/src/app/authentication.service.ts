@@ -7,6 +7,7 @@ import { HttpClient } from '@angular/common/http';
 export class AuthenticationService {
 
   private apiBaseUrl = 'http://localhost:3000/api';
+  private tokenKey = 'tcg-event-token';
 
   constructor(private http: HttpClient) {}
 
@@ -19,11 +20,11 @@ export class AuthenticationService {
   }
 
   public saveToken(token: string) {
-    localStorage.setItem('travlr-token', token);
+    localStorage.setItem(this.tokenKey, token);
   }
 
   public getToken(): string | null {
-    return localStorage.getItem('travlr-token');
+    return localStorage.getItem(this.tokenKey);
   }
 
   public isLoggedIn(): boolean {
@@ -32,6 +33,6 @@ export class AuthenticationService {
   }
 
   public logout(): void {
-    localStorage.removeItem('travlr-token');
+    localStorage.removeItem(this.tokenKey);
   }
 }

@@ -1,2 +1,36 @@
-<h1>{{title}}</h1>
-<p>Welcome to {{title}}</p>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>DCGO Wednesdays</title>
+	<link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+	<div id="background">
+		<div id="page">
+			{{> header }}
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>DCGO Wednesdays</h1>
+							<p>
+								A focused Digimon Card Game community hub for weekly events, player profiles, news, and tournament standings.
+							</p>
+							<h2>Upcoming Events</h2>
+							<p>
+								Event previews will appear here as the public homepage grows.
+							</p>
+							<h2>Recent News</h2>
+							<p>
+								Community updates and tournament announcements will appear here.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	{{> footer }}
+	</div>
+</body>
+</html>

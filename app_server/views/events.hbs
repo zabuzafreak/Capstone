@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Events - DCGO Wednesdays</title>
+	<link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+	<div id="background">
+		<div id="page">
+			{{> header }}
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>Events</h1>
+							{{#if message}}
+								<p>{{message}}</p>
+							{{/if}}
+							<ul id="sites">
+			{{#each events}}
+								<li>
+									<h2><a href="/events/{{this.eventCode}}">{{this.name}}</a></h2>
+									<p><strong>{{this.game}}</strong> - {{this.format}}</p>
+									<p>{{formatDate this.startDate}} at {{this.startTime}}</p>
+									<p>{{this.location}}</p>
+									<p>{{this.description}}</p>
+								</li>
+			{{/each}}
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	{{> footer }}
+	</div>
+</body>
+</html>

@@ -22,6 +22,7 @@
     <p class="card-text">{{ event.description }}</p>
 
     <a class="btn btn-primary btn-sm mr-2" [routerLink]="['/edit-event', event.eventCode]">Edit</a>
+    <a class="btn btn-primary btn-sm mr-2" [routerLink]="['/manage-event', event.eventCode]">Manage</a>
     <button class="btn btn-secondary btn-sm" type="button" (click)="register()">Register</button>
   </div>
 </div>

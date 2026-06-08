@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "travlr-admin": {
+    "dcgo-wednesdays-admin": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -51,10 +51,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "travlr-admin:build:production"
+              "buildTarget": "dcgo-wednesdays-admin:build:production"
             },
             "development": {
-              "buildTarget": "travlr-admin:build:development"
+              "buildTarget": "dcgo-wednesdays-admin:build:development"
             }
           },
           "defaultConfiguration": "development"

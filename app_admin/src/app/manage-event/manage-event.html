@@ -1,0 +1,110 @@
+<a routerLink="/" class="btn btn-secondary mb-3">Back to Events</a>
+
+<div *ngIf="message" class="alert alert-warning">
+  {{ message }}
+</div>
+
+<section *ngIf="overview" class="manage-event">
+  <header class="event-summary">
+    <h2>{{ overview.event.name }}</h2>
+    <p>{{ overview.event.game }} - {{ overview.event.format }}</p>
+    <p>{{ overview.event.startDate | date:'mediumDate' }} at {{ overview.event.startTime }}</p>
+    <p>{{ overview.event.location }}</p>
+    <p>Status: {{ overview.event.status }}</p>
+    <p>Registered Players: {{ overview.event.registeredPlayerCount || 0 }}</p>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn btn-success" type="button" [disabled]="!canCreateRound" (click)="createRound()">
+      Create Next Round
+    </button>
+    <span *ngIf="!canCreateRound">Complete the active round before creating the next one.</span>
+  </div>
+
+  <section>
+    <h3>Standings</h3>
+    <table class="table" *ngIf="overview.standings.length; else noStandings">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Player</th>
+          <th>Points</th>
+          <th>W</th>
+          <th>L</th>
+          <th>D</th>
+          <th>Byes</th>
+          <th>Opp. Win %</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let standing of overview.standings">
+          <td>{{ standing.rank }}</td>
+          <td>{{ standing.displayName }}</td>
+          <td>{{ standing.points }}</td>
+          <td>{{ standing.wins }}</td>
+          <td>{{ standing.losses }}</td>
+          <td>{{ standing.draws }}</td>
+          <td>{{ standing.byes }}</td>
+          <td>{{ standing.opponentWinPercentage | percent:'1.0-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noStandings>
+      <p>No standings are available yet.</p>
+    </ng-template>
+  </section>
+
+  <section>
+    <h3>Rounds</h3>
+    <div *ngIf="overview.rounds.length; else noRounds">
+      <article *ngFor="let round of overview.rounds" class="round-panel">
+        <h4>Round {{ round.roundNumber }} - {{ round.status }}</h4>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Table</th>
+              <th>Player 1</th>
+              <th>Player 2</th>
+              <th>Status</th>
+              <th>Result</th>
+              <th>Submit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let match of round.matches">
+              <td>{{ match.table }}</td>
+              <td>{{ playerName(match.player1) }}</td>
+              <td>{{ match.player2 ? playerName(match.player2) : 'Bye' }}</td>
+              <td>{{ match.status }}</td>
+              <td>
+                <span *ngIf="match.status === 'completed'">
+                  <ng-container *ngIf="match.isDraw">Draw</ng-container>
+                  <ng-container *ngIf="!match.isDraw && match.winner">{{ playerName(match.winner) }} won</ng-container>
+                  <ng-container *ngIf="!match.isDraw && !match.player2">Bye</ng-container>
+                </span>
+                <select *ngIf="match.status !== 'completed' && match.player2" [(ngModel)]="resultSelections[match._id]">
+                  <option value="">Select result</option>
+                  <option [value]="match.player1._id">{{ playerName(match.player1) }} wins</option>
+                  <option [value]="match.player2._id">{{ playerName(match.player2) }} wins</option>
+                  <option value="draw">Draw</option>
+                </select>
+              </td>
+              <td>
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button"
+                  *ngIf="match.status !== 'completed' && match.player2"
+                  (click)="reportMatch(match)">
+                  Save
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+    <ng-template #noRounds>
+      <p>No rounds have been created yet.</p>
+    </ng-template>
+  </section>
+</section>

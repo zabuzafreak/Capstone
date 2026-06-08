@@ -4,6 +4,25 @@ body {
 	font-family: "Times New Roman", Times, serif;
 	margin: 0;
 }
+
+.leaderboard-table {
+	border-collapse: collapse;
+	margin: 20px 0;
+	width: 100%;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+	border-bottom: 1px solid #ddd;
+	padding: 10px;
+	text-align: left;
+}
+
+.leaderboard-table th {
+	background: #f4f4f4;
+	color: #316e66;
+	font-weight: bold;
+}
 #background {
 	background: url(../images/bg-pattern.jpg) repeat-x center top;
 	min-height: 1318px;

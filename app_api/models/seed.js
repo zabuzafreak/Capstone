@@ -2,6 +2,7 @@ const Mongoose = require('./db');
 const User = require('./user');
 const Event = require('./event');
 const EventRegistration = require('./eventRegistration');
+const EventTournament = require('./eventTournament');
 
 
 const fs = require('fs');
@@ -9,6 +10,7 @@ const events = JSON.parse(fs.readFileSync('./data/events.json', 'utf8'));
 
 const seedDB = async() => {
     await EventRegistration.deleteMany({});
+    await EventTournament.deleteMany({});
     await Event.deleteMany({});
     await User.deleteMany({});
 

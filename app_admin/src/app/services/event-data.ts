@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Event } from '../models/event';
+import { Event, TournamentOverview, TournamentRound, TournamentMatch } from '../models/event';
 
 @Injectable({
   providedIn: 'root'
@@ -29,5 +29,17 @@ export class EventDataService {
 
   registerForEvent(eventCode: string): Observable<any> {
     return this.http.post(`${this.url}/${eventCode}/register`, {});
+  }
+
+  getTournamentOverview(eventCode: string): Observable<TournamentOverview> {
+    return this.http.get<TournamentOverview>(`${this.url}/${eventCode}/standings`);
+  }
+
+  createRound(eventCode: string): Observable<TournamentRound> {
+    return this.http.post<TournamentRound>(`${this.url}/${eventCode}/rounds`, {});
+  }
+
+  reportMatchResult(eventCode: string, matchId: string, result: { winner?: string; isDraw: boolean }): Observable<TournamentMatch> {
+    return this.http.post<TournamentMatch>(`${this.url}/${eventCode}/matches/${matchId}/result`, result);
   }
 }

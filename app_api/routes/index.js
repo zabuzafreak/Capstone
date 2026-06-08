@@ -4,6 +4,7 @@ const router = express.Router();
 
 const authController = require('../controllers/auth');
 const eventsController = require('../controllers/events');
+const tournamentsController = require('../controllers/tournaments');
 
 const requireAuth = jwt({
     secret: process.env.JWT_SECRET,
@@ -26,13 +27,12 @@ const requireRole = (...allowedRoles) => {
     };
 };
 
-//Only for debugging, will be removed for live
-console.log(eventsController);
-
 //Auth Routing
 router.post('/register', authController.register);
 router.post('/login', authController.login);
 router.get('/me', requireAuth, authController.me);
+
+router.get('/leaderboard', tournamentsController.leaderboard);
 
 
 //Events Routing
@@ -52,6 +52,25 @@ router.post(
     '/events/:eventCode/register',
     requireAuth,
     eventsController.eventsRegisterPlayer
+);
+
+router.get(
+    '/events/:eventCode/standings',
+    tournamentsController.standings
+);
+
+router.post(
+    '/events/:eventCode/rounds',
+    requireAuth,
+    requireRole('organizer', 'admin'),
+    tournamentsController.createRound
+);
+
+router.post(
+    '/events/:eventCode/matches/:matchId/result',
+    requireAuth,
+    requireRole('organizer', 'admin'),
+    tournamentsController.reportMatch
 );
 
 module.exports = router;
