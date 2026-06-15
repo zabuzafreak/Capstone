@@ -1,0 +1,19 @@
+<section class="profile-panel">
+  <h2>Profile</h2>
+
+  <p *ngIf="message">{{ message }}</p>
+
+  <div *ngIf="user">
+    <p><strong>Display Name:</strong> {{ user.displayName }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Roles:</strong> {{ user.roles.join(', ') }}</p>
+  </div>
+
+  <p>
+    Event registration and standings are handled from the public event pages.
+  </p>
+
+  <p *ngIf="authService.hasRole(['organizer', 'admin'])">
+    Organizer tools are available from the events you organize.
+  </p>
+</section>

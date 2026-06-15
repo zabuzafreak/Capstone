@@ -59,4 +59,5 @@ require('./user');
 require('./event');
 require('./eventRegistration');
 require('./eventTournament');
+require('./leaderboardEntry');
 module.exports = mongoose;

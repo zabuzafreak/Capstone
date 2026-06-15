@@ -1,7 +1,10 @@
 <div class="container mt-4">
-  <h1>{{ title }}</h1>
-  <button *ngIf="authService.isLoggedIn()" (click)="logout()">Logout</button>
-  <button routerLink="/">Events</button>
-  <button routerLink="/add-event">Add Event</button>
+  <div *ngIf="showOrganizerChrome" class="organizer-shell">
+    <h1>{{ title }}</h1>
+    <button (click)="logout()">Logout</button>
+    <button routerLink="/events">Events</button>
+    <button routerLink="/add-event">Add Event</button>
+  </div>
+
   <router-outlet></router-outlet>
 </div>

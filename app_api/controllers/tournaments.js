@@ -4,6 +4,7 @@ const Event = mongoose.model('Event');
 const EventRegistration = mongoose.model('EventRegistration');
 const EventTournament = mongoose.model('EventTournament');
 const { calculateStandings, generatePairings } = require('../services/swiss');
+const { listLeaderboard, rebuildLeaderboard } = require('../services/leaderboard');
 
 const eventCodeFromRequest = (req) => {
   return req.params.eventCode ? req.params.eventCode.trim().toUpperCase() : '';
@@ -142,6 +143,8 @@ const createRound = async (req, res) => {
       await event.save();
     }
 
+    await rebuildLeaderboard();
+
     return res.status(201).json(serializeRound(createdRound));
   } catch (err) {
     console.error(err);
@@ -201,6 +204,7 @@ const reportMatch = async (req, res) => {
     });
 
     await tournament.save();
+    await rebuildLeaderboard();
 
     const populatedTournament = await loadTournament(event);
     const updatedMatch = populatedTournament.rounds
@@ -216,45 +220,7 @@ const reportMatch = async (req, res) => {
 
 const leaderboard = async (req, res) => {
   try {
-    const events = await Event.find({ status: { $in: ['active', 'completed'] } }).exec();
-    const playerTotals = new Map();
-
-    for (const event of events) {
-      const eventStandings = await standingsForEvent(event);
-
-      eventStandings.forEach((standing) => {
-        const current = playerTotals.get(standing.playerId) || {
-          playerId: standing.playerId,
-          displayName: standing.displayName,
-          points: 0,
-          wins: 0,
-          losses: 0,
-          draws: 0,
-          eventsPlayed: 0
-        };
-
-        current.points += standing.points;
-        current.wins += standing.wins;
-        current.losses += standing.losses;
-        current.draws += standing.draws;
-        current.eventsPlayed += (standing.matchesPlayed || standing.points) ? 1 : 0;
-        playerTotals.set(standing.playerId, current);
-      });
-    }
-
-    const leaders = Array.from(playerTotals.values())
-      .sort((a, b) => {
-        if (b.points !== a.points) {
-          return b.points - a.points;
-        }
-
-        if (b.wins !== a.wins) {
-          return b.wins - a.wins;
-        }
-
-        return a.displayName.localeCompare(b.displayName);
-      })
-      .map((leader, index) => ({ ...leader, rank: index + 1 }));
+    const leaders = await listLeaderboard();
 
     return res.status(200).json(leaders);
   } catch (err) {

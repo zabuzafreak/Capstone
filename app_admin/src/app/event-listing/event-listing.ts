@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { Event } from '../models/event';
 import { EventCard } from '../event-card/event-card';
 import { EventDataService } from '../services/event-data';
@@ -8,7 +7,7 @@ import { EventDataService } from '../services/event-data';
 @Component({
   selector: 'app-event-listing',
   standalone: true,
-  imports: [CommonModule, EventCard, RouterLink],
+  imports: [CommonModule, EventCard],
   templateUrl: './event-listing.html',
   styleUrl: './event-listing.css'
 })

@@ -11,12 +11,19 @@ import { CommonModule } from '@angular/common';
   styleUrl: './app.css'
 })
 export class App {
-  title = 'DCGO Wednesdays Admin';
+  title = 'DCGO Wednesdays Organizer Tools';
 
   constructor(
     public authService: AuthenticationService,
     private router: Router
   ) {}
+
+  get showOrganizerChrome(): boolean {
+    const organizerRoutes = ['/events', '/add-event', '/manage-event', '/edit-event'];
+
+    return this.authService.hasRole(['organizer', 'admin']) &&
+      organizerRoutes.some((route) => this.router.url.startsWith(route));
+  }
 
   logout() {
     this.authService.logout();

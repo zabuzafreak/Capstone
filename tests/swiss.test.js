@@ -1,5 +1,6 @@
 const assert = require('assert');
 const { calculateStandings, generatePairings } = require('../app_api/services/swiss');
+const { summarizeLeaderboardStandings } = require('../app_api/services/leaderboardTotals');
 
 const player = (id, displayName) => ({
   _id: {
@@ -75,4 +76,67 @@ const populatedStandings = calculateStandings(players.slice(0, 2), [populatedRou
 assert.strictEqual(populatedStandings[0].displayName, 'Aki');
 assert.strictEqual(populatedStandings[0].points, 3);
 
-console.log('Swiss pairing and standings tests passed.');
+const leaderboardTotals = summarizeLeaderboardStandings([
+  {
+    event: { _id: 'event1', eventCode: 'DCGO-WED-001' },
+    standings: [
+      {
+        player: players[0],
+        playerId: 'p1',
+        displayName: 'Aki',
+        points: 3,
+        wins: 1,
+        losses: 0,
+        draws: 0,
+        byes: 0,
+        matchesPlayed: 1
+      },
+      {
+        player: players[1],
+        playerId: 'p2',
+        displayName: 'Blair',
+        points: 0,
+        wins: 0,
+        losses: 1,
+        draws: 0,
+        byes: 0,
+        matchesPlayed: 1
+      }
+    ]
+  },
+  {
+    event: { _id: 'event2', eventCode: 'DCGO-WED-002' },
+    standings: [
+      {
+        player: players[0],
+        playerId: 'p1',
+        displayName: 'Aki',
+        points: 1,
+        wins: 0,
+        losses: 0,
+        draws: 1,
+        byes: 0,
+        matchesPlayed: 1
+      },
+      {
+        player: players[2],
+        playerId: 'p3',
+        displayName: 'Casey',
+        points: 3,
+        wins: 1,
+        losses: 0,
+        draws: 0,
+        byes: 0,
+        matchesPlayed: 1
+      }
+    ]
+  }
+]);
+
+assert.strictEqual(leaderboardTotals[0].displayNameSnapshot, 'Aki');
+assert.strictEqual(leaderboardTotals[0].points, 4);
+assert.strictEqual(leaderboardTotals[0].eventsPlayed, 2);
+assert.strictEqual(leaderboardTotals[0].eventBreakdown.length, 2);
+assert.strictEqual(leaderboardTotals[1].displayNameSnapshot, 'Casey');
+
+console.log('Swiss pairing, standings, and leaderboard total tests passed.');
